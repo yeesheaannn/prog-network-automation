@@ -1,0 +1,30 @@
+common:
+  mgmt_vlan: 99
+  staff_vlan: 10
+  pos_vlan: 20
+  guest_vlan: 30
+  extra_vlans:
+  - id: 10
+    name: STAFF
+  - id: 20
+    name: POS
+  - id: 30
+    name: GUEST
+switches:
+  S-HQ:
+    role: access
+    trunk_to_router: Fa4/0
+    trunk_allowed_vlans: 1,1002,1003,1004,1005,99,10,20,30
+    mgmt_access_ports: Fa4/15
+  S-B1:
+    role: access
+    trunk_to_router: Fa4/0
+    trunk_allowed_vlans: 1,1002,1003,1004,1005,99,10,20,30
+  S-B2:
+    role: access
+    trunk_to_router: Fa4/0
+    trunk_allowed_vlans: 1,1002,1003,1004,1005,99,10,20,30
+  S-B3:
+    role: access
+    trunk_to_router: Fa4/0
+    trunk_allowed_vlans: 1,1002,1003,1004,1005,99,10,20,30

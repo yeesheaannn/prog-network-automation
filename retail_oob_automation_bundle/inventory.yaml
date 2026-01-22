@@ -1,0 +1,45 @@
+devices:
+  R-HQ:
+    role: router
+    host: 10.99.0.1
+    device_type: cisco_ios
+    wan_if: GigabitEthernet5/0
+    lan_trunk_if: FastEthernet0/0
+  S-HQ:
+    role: switch
+    host: 10.99.0.11
+    device_type: cisco_ios
+  R-B1:
+    role: router
+    host: 10.99.1.1
+    device_type: cisco_ios
+    wan_if: GigabitEthernet5/0
+    lan_trunk_if: FastEthernet0/0
+  S-B1:
+    role: switch
+    host: 10.99.1.11
+    device_type: cisco_ios
+  R-B2:
+    role: router
+    host: 10.99.2.1
+    device_type: cisco_ios
+    wan_if: GigabitEthernet5/0
+    lan_trunk_if: FastEthernet0/0
+  S-B2:
+    role: switch
+    host: 10.99.2.11
+    device_type: cisco_ios
+  R-B3:
+    role: router
+    host: 10.99.3.1
+    device_type: cisco_ios
+    wan_if: GigabitEthernet5/0
+    lan_trunk_if: FastEthernet0/0
+  S-B3:
+    role: switch
+    host: 10.99.3.11
+    device_type: cisco_ios
+  S-WAN:
+    role: seed
+    host: 10.99.255.10
+    device_type: cisco_ios

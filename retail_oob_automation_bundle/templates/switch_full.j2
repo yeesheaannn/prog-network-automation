@@ -1,0 +1,85 @@
+!
+! Rendered switch "services" config (assumes seed SSH/AAA/VTY already present)
+! Goal: configure ONLY service VLANs / access ports / trunk-to-router,
+! while avoiding commands not supported on some IOSvL2 images.
+!
+
+!
+! VLANs (services)
+! Uses sw_common.extra_vlans (e.g., 10/20/30). Seed MGMT VLAN 99 is assumed to exist.
+!
+{% for v in sw_common.extra_vlans %}
+vlan {{ v.id }}
+ name {{ v.name }}
+{% endfor %}
+
+!
+! Trunk to site router (Fa4/0 in your topology)
+!
+interface {{ sw.trunk_to_router }}
+ description TRUNK_TO_SITE_ROUTER
+ switchport mode trunk
+{% if sw.trunk_allowed_vlans is defined and sw.trunk_allowed_vlans %}
+ switchport trunk allowed vlan {{ sw.trunk_allowed_vlans }}
+{% endif %}
+{% if sw.disable_dtp is defined and sw.disable_dtp %}
+ switchport nonegotiate
+{% endif %}
+ no shutdown
+
+!
+! Optional: MGMT SVI (ONLY if you want automation to enforce it)
+! If you want "do not touch seed" strictly, set sw.configure_mgmt_svi: false in switch_vars.yaml.
+!
+{% if sw.mgmt_ip is defined and sw.mgmt_mask is defined and (sw.configure_mgmt_svi is not defined or sw.configure_mgmt_svi) %}
+interface vlan {{ sw_common.mgmt_vlan }}
+ ip address {{ sw.mgmt_ip }} {{ sw.mgmt_mask }}
+ no shutdown
+{% if sw.mgmt_gw is defined and sw.mgmt_gw %}
+ip default-gateway {{ sw.mgmt_gw }}
+{% endif %}
+{% endif %}
+
+!
+! Optional: MGMT access port(s) at HQ (single port or range)
+! Your YAML uses mgmt_access_ports (e.g., "Fa4/15")
+!
+{% if sw.mgmt_access_ports is defined and sw.mgmt_access_ports %}
+interface range {{ sw.mgmt_access_ports }}
+ description MGMT_ACCESS
+ switchport mode access
+ switchport access vlan {{ sw_common.mgmt_vlan }}
+ spanning-tree portfast
+ no shutdown
+{% endif %}
+
+!
+! Optional access port ranges for future hosts
+!
+{% if sw.staff_ports is defined and sw.staff_ports %}
+interface range {{ sw.staff_ports }}
+ description STAFF_ACCESS
+ switchport mode access
+ switchport access vlan {{ sw_common.staff_vlan }}
+ spanning-tree portfast
+ no shutdown
+{% endif %}
+
+{% if sw.pos_ports is defined and sw.pos_ports %}
+interface range {{ sw.pos_ports }}
+ description POS_ACCESS
+ switchport mode access
+ switchport access vlan {{ sw_common.pos_vlan }}
+ spanning-tree portfast
+ no shutdown
+{% endif %}
+
+{% if sw.guest_ports is defined and sw.guest_ports %}
+interface range {{ sw.guest_ports }}
+ description GUEST_ACCESS
+ switchport mode access
+ switchport access vlan {{ sw_common.guest_vlan }}
+ spanning-tree portfast
+ no shutdown
+{% endif %}
+

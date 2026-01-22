@@ -1,0 +1,78 @@
+
+
+***************************************************************
+This is a normal Router with a Switch module inside (NM-16ESW)
+It has been pre-configured with hard-coded speed and duplex
+
+To create vlans use the command "vlan database" in exec mode
+After creating all desired vlans use "exit" to apply the config
+
+To view existing vlans use the command "show vlan-switch brief"
+
+Alias(exec)     : vl   - "show vlan-switch brief" command
+Alias(configure): va X - macro to add vlan X
+Alias(configure): vd X - macro to delete vlan X
+***************************************************************
+
+
+S-HQ#
+S-HQ#terminal width 511
+S-HQ#terminal length 0
+S-HQ#
+S-HQ#
+S-HQ#
+S-HQ#terminal length 0
+S-HQ#
+S-HQ#show vlan brief
+% Ambiguous command:  "show vlan brief"
+S-HQ#
+S-HQ#show interfaces trunk
+
+Port      Mode         Encapsulation  Status        Native vlan
+Fa4/0     on           802.1q         trunking      1
+
+Port      Vlans allowed on trunk
+Fa4/0     1,10,20,30,99,1002-1005
+
+Port      Vlans allowed and active in management domain
+Fa4/0     1,10,20,30,99
+
+Port      Vlans in spanning tree forwarding state and not pruned
+Fa4/0     1,10,20,30,99
+S-HQ#
+S-HQ#show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        R - Layer3      S - Layer2
+        U - in use
+Group Port-channel  Ports
+-----+------------+-----------------------------------------------------------
+
+S-HQ#
+S-HQ#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+FastEthernet0/0            unassigned      YES NVRAM  administratively down down    
+FastEthernet0/1            unassigned      YES NVRAM  administratively down down    
+FastEthernet1/0            unassigned      YES unset  administratively down down    
+FastEthernet2/0            unassigned      YES unset  administratively down down    
+FastEthernet3/0            unassigned      YES unset  administratively down down    
+FastEthernet4/0            unassigned      YES unset  up                    up      
+FastEthernet4/1            unassigned      YES unset  up                    up      
+FastEthernet4/2            unassigned      YES unset  up                    up      
+FastEthernet4/3            unassigned      YES unset  up                    down    
+FastEthernet4/4            unassigned      YES unset  up                    down    
+FastEthernet4/5            unassigned      YES unset  up                    down    
+FastEthernet4/6            unassigned      YES unset  up                    down    
+FastEthernet4/7            unassigned      YES unset  up                    down    
+FastEthernet4/8            unassigned      YES unset  up                    down    
+FastEthernet4/9            unassigned      YES unset  up                    down    
+FastEthernet4/10           unassigned      YES unset  up                    down    
+FastEthernet4/11           unassigned      YES unset  up                    down    
+FastEthernet4/12           unassigned      YES unset  up                    down    
+FastEthernet4/13           unassigned      YES unset  up                    down    
+FastEthernet4/14           unassigned      YES unset  up                    down    
+FastEthernet4/15           unassigned      YES unset  up                    up      
+Vlan1                      unassigned      YES NVRAM  administratively down down    
+Vlan99                     10.99.0.11      YES manual up                    up      
+S-HQ#
+S-HQ#exit

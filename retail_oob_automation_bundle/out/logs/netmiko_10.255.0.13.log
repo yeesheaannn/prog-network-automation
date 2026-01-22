@@ -1,0 +1,237 @@
+R-B2#
+R-B2#terminal width 511
+R-B2#terminal length 0
+R-B2#
+R-B2#
+R-B2#
+R-B2#terminal length 0
+R-B2#
+R-B2#show running-config
+Building configuration...
+
+Current configuration : 3773 bytes
+!
+! Last configuration change at 17:42:18 UTC Sat Jan 17 2026 by admin
+upgrade fpd auto
+version 15.3
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R-B2
+!
+boot-start-marker
+boot-end-marker
+!
+aqm-register-fnf
+!
+enable secret 5 $1$q0Z7$YLF3W2w6EONG887yVYBv./
+!
+no aaa new-model
+no ip icmp rate-limit unreachable
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip domain name technova.local
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+username admin privilege 15 secret 5 $1$OArp$5r5LAqHh4p0Owai/eMvCO.
+!
+redundancy
+!
+!
+ip tcp synwait-time 5
+ip ssh version 2
+! 
+!
+crypto isakmp policy 10
+ encr aes
+ hash sha256
+ authentication pre-share
+ group 14
+crypto isakmp key RetailVPN@123 address 172.16.0.1     
+!
+!
+crypto ipsec transform-set TS esp-aes esp-sha-hmac 
+ mode tunnel
+!
+!
+!
+crypto map CMAP 10 ipsec-isakmp 
+ set peer 172.16.0.1
+ set transform-set TS 
+ set pfs group14
+ match address VPN_HQ
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ description TRUNK to access switch
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.12.10.1 255.255.255.0
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface FastEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.12.20.1 255.255.255.0
+ ip access-group POS_IN in
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface FastEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 10.12.30.1 255.255.255.0
+ ip access-group GUEST_IN in
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface FastEthernet0/0.99
+ encapsulation dot1Q 99
+ ip address 10.12.99.1 255.255.255.0
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface FastEthernet0/1
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/1
+ description OOB-MGMT
+ ip address 10.255.0.13 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet2/0
+ no ip address
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet3/0
+ no ip address
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet4/0
+ no ip address
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet5/0
+ description WAN-MULTIACCESS via SW-WAN
+ ip address 172.16.0.3 255.255.255.0
+ ip nat outside
+ ip virtual-reassembly in
+ negotiation auto
+ crypto map CMAP
+!
+router ospf 10
+ router-id 3.3.3.3
+ passive-interface default
+ no passive-interface GigabitEthernet5/0
+ network 10.12.0.0 0.0.255.255 area 0
+ network 172.16.0.0 0.0.0.255 area 0
+!
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+!
+!
+ip nat inside source list NAT_INSIDE interface GigabitEthernet5/0 overload
+!
+ip access-list standard OOB_ONLY
+ permit 10.255.0.0 0.0.0.255
+ip access-list standard OOB_SSH_ONLY
+ permit 10.255.0.0 0.0.0.255
+!
+ip access-list extended GUEST_IN
+ deny   ip any 10.0.0.0 0.255.255.255
+ deny   ip any 172.16.0.0 0.15.255.255
+ deny   ip any 192.168.0.0 0.0.255.255
+ permit ip any any
+ip access-list extended NAT_INSIDE
+ deny   ip 10.12.0.0 0.0.255.255 10.10.0.0 0.0.255.255
+ permit ip 10.12.0.0 0.0.255.255 any
+ip access-list extended POS_IN
+ permit ip any any
+ip access-list extended VPN_HQ
+ permit ip 10.12.0.0 0.0.255.255 10.10.0.0 0.0.255.255
+!
+no cdp log mismatch duplex
+!
+!
+!
+control-plane
+!
+!
+mgcp behavior rsip-range tgcp-only
+mgcp behavior comedia-role none
+mgcp behavior comedia-check-media-src disable
+mgcp behavior comedia-sdp-force disable
+!
+mgcp profile default
+!
+!
+!
+gatekeeper
+ shutdown
+!
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ access-class OOB_SSH_ONLY in
+ exec-timeout 15 0
+ login local
+ transport input ssh
+!
+!
+end
+
+R-B2#
+R-B2#show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           1   FULL/DR         00:00:32    172.16.0.1      GigabitEthernet5/0
+2.2.2.2           1   FULL/BDR        00:00:34    172.16.0.2      GigabitEthernet5/0
+R-B2#
+R-B2#exit

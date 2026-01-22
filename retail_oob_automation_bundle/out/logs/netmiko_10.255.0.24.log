@@ -1,0 +1,306 @@
+
+
+***************************************************************
+This is a normal Router with a Switch module inside (NM-16ESW)
+It has been pre-configured with hard-coded speed and duplex
+
+To create vlans use the command "vlan database" in exec mode
+After creating all desired vlans use "exit" to apply the config
+
+To view existing vlans use the command "show vlan-switch brief"
+
+Alias(exec)     : vl   - "show vlan-switch brief" command
+Alias(configure): va X - macro to add vlan X
+Alias(configure): vd X - macro to delete vlan X
+***************************************************************
+
+
+S-B2#
+S-B2#terminal width 511
+S-B2#terminal length 0
+S-B2#
+S-B2#
+S-B2#
+S-B2#terminal length 0
+S-B2#
+S-B2#show running-config
+Building configuration...
+
+Current configuration : 4125 bytes
+!
+version 12.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+no service dhcp
+!
+hostname S-B2
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 $1$UCGO$.O9A53UnPpKkc5ELMqTFI.
+!
+no aaa new-model
+memory-size iomem 5
+no ip routing
+no ip icmp rate-limit unreachable
+no ip cef
+!
+!
+!
+!
+no ip domain lookup
+ip domain name technova.local
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+macro name add_vlan
+end
+vlan database
+vlan $v
+exit
+@
+macro name del_vlan
+end
+vlan database
+no vlan $v
+exit
+@
+!
+vtp file nvram:vlan.dat
+username admin privilege 15 secret 5 $1$q/ZY$CVTCMuJdrUpHjaUpPXK3e0
+archive
+ log config
+  hidekeys
+! 
+!
+!
+!
+ip tcp synwait-time 5
+ip ssh version 2
+!
+!
+!
+!
+interface FastEthernet0/0
+ description *** Unused for Layer2 EtherSwitch ***
+ no ip address
+ no ip route-cache
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description *** Unused for Layer2 EtherSwitch ***
+ no ip address
+ no ip route-cache
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet1/0
+ no ip address
+ no ip route-cache
+ shutdown
+ speed 100
+ full-duplex
+!
+interface FastEthernet2/0
+ no ip address
+ no ip route-cache
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet3/0
+ no ip address
+ no ip route-cache
+ shutdown
+ duplex auto
+ speed auto
+!
+interface FastEthernet4/0
+ description TRUNK_TO_SITE_ROUTER
+ switchport mode trunk
+!
+interface FastEthernet4/1
+!
+interface FastEthernet4/2
+!
+interface FastEthernet4/3
+ description STAFF_ACCESS
+ switchport access vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet4/4
+ description STAFF_ACCESS
+ switchport access vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet4/5
+ description STAFF_ACCESS
+ switchport access vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet4/6
+ description STAFF_ACCESS
+ switchport access vlan 10
+ spanning-tree portfast
+!
+interface FastEthernet4/7
+ description POS_ACCESS
+ switchport access vlan 20
+ spanning-tree portfast
+!
+interface FastEthernet4/8
+ description POS_ACCESS
+ switchport access vlan 20
+ spanning-tree portfast
+!
+interface FastEthernet4/9
+ description POS_ACCESS
+ switchport access vlan 20
+ spanning-tree portfast
+!
+interface FastEthernet4/10
+ description POS_ACCESS
+ switchport access vlan 20
+ spanning-tree portfast
+!
+interface FastEthernet4/11
+ description GUEST_ACCESS
+ switchport access vlan 30
+ spanning-tree portfast
+!
+interface FastEthernet4/12
+ description GUEST_ACCESS
+ switchport access vlan 30
+ spanning-tree portfast
+!
+interface FastEthernet4/13
+ description GUEST_ACCESS
+ switchport access vlan 30
+ spanning-tree portfast
+!
+interface FastEthernet4/14
+!
+interface FastEthernet4/15
+ description OOB-MGMT to S-MGMT
+ spanning-tree portfast
+!
+interface Vlan1
+ description OOB-MGMT
+ ip address 10.255.0.24 255.255.255.0
+ no ip route-cache
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+ip access-list standard OOB_ONLY
+ permit 10.255.0.0 0.0.0.255
+ip access-list standard OOB_SSH_ONLY
+ permit 10.255.0.0 0.0.0.255
+!
+no cdp log mismatch duplex
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+!
+banner exec ^C
+
+***************************************************************
+This is a normal Router with a Switch module inside (NM-16ESW)
+It has been pre-configured with hard-coded speed and duplex
+
+To create vlans use the command "vlan database" in exec mode
+After creating all desired vlans use "exit" to apply the config
+
+To view existing vlans use the command "show vlan-switch brief"
+
+Alias(exec)     : vl   - "show vlan-switch brief" command
+Alias(configure): va X - macro to add vlan X
+Alias(configure): vd X - macro to delete vlan X
+***************************************************************
+
+^C
+alias configure va macro global trace add_vlan $v
+alias configure vd macro global trace del_vlan $v
+alias exec vl show vlan-switch brief
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+line vty 0 4
+ access-class OOB_SSH_ONLY in
+ exec-timeout 15 0
+ login local
+ transport input ssh
+!
+!
+end
+
+S-B2#
+S-B2#show interfaces trunk
+
+Port      Mode         Encapsulation  Status        Native vlan
+Fa4/0     on           802.1q         trunking      1
+
+Port      Vlans allowed on trunk
+Fa4/0     1-4094
+
+Port      Vlans allowed and active in management domain
+Fa4/0     1,10,20,30,99
+
+Port      Vlans in spanning tree forwarding state and not pruned
+Fa4/0     1,10,20,30,99
+S-B2#
+S-B2#show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        R - Layer3      S - Layer2
+        U - in use
+Group Port-channel  Ports
+-----+------------+-----------------------------------------------------------
+
+S-B2#
+S-B2#exit

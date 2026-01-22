@@ -1,0 +1,127 @@
+R-B2#
+R-B2#terminal width 511
+R-B2#terminal length 0
+R-B2#
+R-B2#
+R-B2#
+R-B2#terminal length 0
+R-B2#
+R-B2#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+FastEthernet0/0            unassigned      YES unset  up                    up      
+FastEthernet0/0.10         10.12.10.1      YES manual up                    up      
+FastEthernet0/0.20         10.12.20.1      YES manual up                    up      
+FastEthernet0/0.30         10.12.30.1      YES manual up                    up      
+FastEthernet0/0.99         10.99.2.1       YES manual up                    up      
+FastEthernet0/1            unassigned      YES unset  administratively down down    
+FastEthernet1/0            unassigned      YES unset  administratively down down    
+FastEthernet1/1            unassigned      YES unset  administratively down down    
+GigabitEthernet2/0         unassigned      YES unset  administratively down down    
+GigabitEthernet3/0         unassigned      YES unset  administratively down down    
+GigabitEthernet4/0         unassigned      YES unset  administratively down down    
+GigabitEthernet5/0         172.16.99.3     YES manual up                    up      
+GigabitEthernet5/0.99      10.99.255.3     YES manual up                    up      
+NVI0                       10.99.2.1       YES unset  up                    up      
+R-B2#
+R-B2#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override
+
+Gateway of last resort is 172.16.99.254 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 172.16.99.254
+      10.0.0.0/8 is variably subnetted, 15 subnets, 2 masks
+O        10.10.10.0/24 [110/2] via 172.16.99.1, 02:41:27, GigabitEthernet5/0
+O        10.10.20.0/24 [110/2] via 172.16.99.1, 02:41:27, GigabitEthernet5/0
+O        10.10.30.0/24 [110/2] via 172.16.99.1, 02:41:27, GigabitEthernet5/0
+O        10.11.10.0/24 [110/2] via 172.16.99.2, 02:41:27, GigabitEthernet5/0
+O        10.11.20.0/24 [110/2] via 172.16.99.2, 02:41:27, GigabitEthernet5/0
+O        10.11.30.0/24 [110/2] via 172.16.99.2, 02:41:27, GigabitEthernet5/0
+C        10.12.10.0/24 is directly connected, FastEthernet0/0.10
+L        10.12.10.1/32 is directly connected, FastEthernet0/0.10
+C        10.12.20.0/24 is directly connected, FastEthernet0/0.20
+L        10.12.20.1/32 is directly connected, FastEthernet0/0.20
+C        10.12.30.0/24 is directly connected, FastEthernet0/0.30
+L        10.12.30.1/32 is directly connected, FastEthernet0/0.30
+O        10.13.10.0/24 [110/2] via 172.16.99.4, 00:45:35, GigabitEthernet5/0
+O        10.13.20.0/24 [110/2] via 172.16.99.4, 00:45:35, GigabitEthernet5/0
+O        10.13.30.0/24 [110/2] via 172.16.99.4, 00:45:35, GigabitEthernet5/0
+      172.16.0.0/16 is variably subnetted, 2 subnets, 2 masks
+C        172.16.99.0/24 is directly connected, GigabitEthernet5/0
+L        172.16.99.3/32 is directly connected, GigabitEthernet5/0
+R-B2#
+R-B2#show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           1   FULL/DR         00:00:38    172.16.99.1     GigabitEthernet5/0
+2.2.2.2           1   FULL/BDR        00:00:34    172.16.99.2     GigabitEthernet5/0
+4.4.4.4           1   2WAY/DROTHER    00:00:36    172.16.99.4     GigabitEthernet5/0
+10.99.255.1       1   FULL/BDR        00:00:38    10.99.255.1     GigabitEthernet5/0.99
+10.99.255.2       1   FULL/DROTHER    00:00:35    10.99.255.2     GigabitEthernet5/0.99
+10.99.255.4       1   FULL/DROTHER    00:00:37    10.99.255.4     GigabitEthernet5/0.99
+R-B2#
+R-B2#show access-lists
+Extended IP access list GUEST_IN
+    10 deny ip any 10.0.0.0 0.255.255.255
+    20 deny ip any 172.16.0.0 0.15.255.255
+    30 deny ip any 192.168.0.0 0.0.255.255
+    40 permit ip any any
+Extended IP access list NAT_INSIDE
+    10 deny ip 10.12.0.0 0.0.255.255 10.10.0.0 0.0.255.255
+    20 permit ip 10.12.0.0 0.0.255.255 any
+Extended IP access list POS_IN
+    10 permit ip any any
+Extended IP access list VPN_HQ
+    10 permit ip 10.12.0.0 0.0.255.255 10.10.0.0 0.0.255.255
+R-B2#
+R-B2#show ip nat translations
+R-B2#
+R-B2#show crypto isakmp sa
+IPv4 Crypto ISAKMP SA
+dst             src             state          conn-id status
+
+IPv6 Crypto ISAKMP SA
+
+R-B2#
+R-B2#show crypto ipsec sa
+
+interface: GigabitEthernet5/0
+    Crypto map tag: CMAP, local addr 172.16.99.3
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (10.12.0.0/255.255.0.0/0/0)
+   remote ident (addr/mask/prot/port): (10.10.0.0/255.255.0.0/0/0)
+   current_peer 172.16.99.1 port 500
+     PERMIT, flags={origin_is_acl,}
+    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0
+    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0
+    #pkts compressed: 0, #pkts decompressed: 0
+    #pkts not compressed: 0, #pkts compr. failed: 0
+    #pkts not decompressed: 0, #pkts decompress failed: 0
+    #send errors 0, #recv errors 0
+
+     local crypto endpt.: 172.16.99.3, remote crypto endpt.: 172.16.99.1
+     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet5/0
+     current outbound spi: 0x0(0)
+     PFS (Y/N): N, DH group: none
+
+     inbound esp sas:
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+
+     outbound ah sas:
+
+     outbound pcp sas:
+R-B2#
+R-B2#exit

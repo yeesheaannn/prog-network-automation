@@ -1,0 +1,20 @@
+common:
+  username: admin
+  password: cisco123
+  enable_secret: cisco123
+services:
+  ospf_process: 10
+  ospf_area: 0
+  nat_overload: true
+  ipsec_enable: true
+  ipsec_psk: cisco123
+interfaces:
+  router:
+    wan_if: GigabitEthernet5/0
+    lan_trunk_if: FastEthernet0/0
+  switch:
+    trunk_to_router: Fa4/0
+branches:
+- 1
+- 2
+- 3

@@ -1,0 +1,123 @@
+{
+  "timestamp": "2026-01-18T04:36:34",
+  "active": true,
+  "devices": {
+    "R-B3": {
+      "role": "router",
+      "host": "10.99.3.1",
+      "checks": [
+        {
+          "status": "PASS",
+          "title": "Seed: MGMT VRF intact",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Seed: GigabitEthernet5/0.99 VRF+IP",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Seed: FastEthernet0/0.99 VRF+IP",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Seed: OSPF 99 vrf MGMT exists",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: GigabitEthernet5/0 underlay config",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: VLAN 10 subif correct",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: VLAN 20 subif correct",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: VLAN 30 subif correct",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: ACL GUEST_IN defined",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: ACL POS_IN defined",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: ACL NAT_INSIDE defined",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: NAT overload binding",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: OSPF 10 networks",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: ISAKMP policy 10",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: ISAKMP key for 172.16.99.1",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: VPN ACL VPN_HQ",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Services: crypto map CMAP exists",
+          "detail": ""
+        },
+        {
+          "status": "FAIL",
+          "title": "Functional: NAT working (hits/translation)",
+          "detail": "No NAT hit increase and no translation seen. Ensure default route to R-INET and NAT target reachable."
+        },
+        {
+          "status": "PASS",
+          "title": "Functional: ISAKMP SA established",
+          "detail": ""
+        },
+        {
+          "status": "PASS",
+          "title": "Functional: IPsec traffic counters >0",
+          "detail": "enc=2, dec=2"
+        }
+      ],
+      "active_results": {
+        "show ip nat statistics (before)": "Total active translations: 0 (0 static, 0 dynamic; 0 extended)\nPeak translations: 0\nOutside interfaces:\n  GigabitEthernet5/0\nInside interfaces: \n  FastEthernet0/0.10, FastEthernet0/0.20, FastEthernet0/0.30\nHits: 0  Misses: 0\nCEF Translated packets: 0, CEF Punted packets: 0\nExpired translations: 0\nDynamic mappings:\n-- Inside Source\n[Id: 1] access-list NAT_INSIDE interface GigabitEthernet5/0 refcount 0\n\nTotal doors: 0\nAppl doors: 0\nNormal doors: 0\nQueued Packets: 0",
+        "nat_hits_before": 0,
+        "ping_nat": "Type escape sequence to abort.\nSending 3, 100-byte ICMP Echos to 8.8.8.8, timeout is 2 seconds:\nPacket sent with a source address of 10.13.10.1 \n...\nSuccess rate is 0 percent (0/3)",
+        "show ip nat statistics": "Total active translations: 0 (0 static, 0 dynamic; 0 extended)\nPeak translations: 0\nOutside interfaces:\n  GigabitEthernet5/0\nInside interfaces: \n  FastEthernet0/0.10, FastEthernet0/0.20, FastEthernet0/0.30\nHits: 0  Misses: 0\nCEF Translated packets: 0, CEF Punted packets: 0\nExpired translations: 0\nDynamic mappings:\n-- Inside Source\n[Id: 1] access-list NAT_INSIDE interface GigabitEthernet5/0 refcount 0\n\nTotal doors: 0\nAppl doors: 0\nNormal doors: 0\nQueued Packets: 0",
+        "show ip nat translations": "",
+        "nat_hits_after": 0,
+        "ping_vpn": "== ping 10.10.10.1 source 10.13.10.1 ==\nType escape sequence to abort.\nSending 3, 100-byte ICMP Echos to 10.10.10.1, timeout is 2 seconds:\nPacket sent with a source address of 10.13.10.1 \n.!!\nSuccess rate is 66 percent (2/3), round-trip min/avg/max = 48/60/72 ms",
+        "show crypto isakmp sa": "IPv4 Crypto ISAKMP SA\ndst             src             state          conn-id status\n172.16.99.1     172.16.99.4     QM_IDLE           1001 ACTIVE\n\nIPv6 Crypto ISAKMP SA\n",
+        "show crypto ipsec sa": "\ninterface: GigabitEthernet5/0\n    Crypto map tag: CMAP, local addr 172.16.99.4\n\n   protected vrf: (none)\n   local  ident (addr/mask/prot/port): (10.13.0.0/255.255.0.0/0/0)\n   remote ident (addr/mask/prot/port): (10.10.0.0/255.255.0.0/0/0)\n   current_peer 172.16.99.1 port 500\n     PERMIT, flags={origin_is_acl,}\n    #pkts encaps: 2, #pkts encrypt: 2, #pkts digest: 2\n    #pkts decaps: 2, #pkts decrypt: 2, #pkts verify: 2\n    #pkts compressed: 0, #pkts decompressed: 0\n    #pkts not compressed: 0, #pkts compr. failed: 0\n    #pkts not decompressed: 0, #pkts decompress failed: 0\n    #send errors 0, #recv errors 0\n\n     local crypto endpt.: 172.16.99.4, remote crypto endpt.: 172.16.99.1\n     plaintext mtu 1438, path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet5/0\n     current outbound spi: 0x5401E806(1409411078)\n     PFS (Y/N): Y, DH group: group14\n\n     inbound esp sas:\n      spi: 0x2DDCF667(769455719)\n        transform: esp-aes esp-sha-hmac ,\n        in use settings ={Tunnel, }\n        conn id: 1, flow_id: SW:1, sibling_flags 80004040, crypto map: CMAP\n        sa timing: remaining key lifetime (k/sec): (4233202/3590)\n        IV size: 16 bytes\n        replay detection support: Y\n        Status: ACTIVE(ACTIVE)\n\n     inbound ah sas:\n\n     inbound pcp sas:\n\n     outbound esp sas:\n      spi: 0x5401E806(1409411078)\n        transform: esp-aes esp-sha-hmac ,\n        in use settings ={Tunnel, }\n        conn id: 2, flow_id: SW:2, sibling_flags 80004040, crypto map: CMAP\n        sa timing: remaining key lifetime (k/sec): (4233202/3590)\n        IV size: 16 bytes\n        replay detection support: Y\n        Status: ACTIVE(ACTIVE)\n\n     outbound ah sas:\n\n     outbound pcp sas:"
+      }
+    }
+  }
+}

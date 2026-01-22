@@ -1,0 +1,128 @@
+common:
+  username: admin
+  password: cisco123
+  enable_secret: cisco123
+  ospf_process: 10
+  ospf_area: 0
+  nat_overload: true
+  ipsec_enable: true
+  ipsec_psk: cisco123
+sites:
+  HQ:
+    hostname: R-HQ
+    router_id: 1.1.1.1
+    site_summary: 10.10.0.0
+    site_summary_wc: 0.0.255.255
+    wan_ip: 172.16.99.1
+    wan_mask: 255.255.255.0
+    wan_net: 172.16.99.0
+    wan_wc: 0.0.0.255
+    vlans:
+    - id: 10
+      name: STAFF
+      gw: 10.10.10.1
+    - id: 20
+      name: POS
+      gw: 10.10.20.1
+      acl_in: POS_IN
+    - id: 30
+      name: GUEST
+      gw: 10.10.30.1
+      acl_in: GUEST_IN
+    ipsec_peers:
+    - peer_wan_ip: 172.16.99.2
+      remote_summary: 10.11.0.0
+      remote_wc: 0.0.255.255
+      seq: 10
+      acl_name: VPN_B1
+    - peer_wan_ip: 172.16.99.3
+      remote_summary: 10.12.0.0
+      remote_wc: 0.0.255.255
+      seq: 20
+      acl_name: VPN_B2
+    - peer_wan_ip: 172.16.99.4
+      remote_summary: 10.13.0.0
+      remote_wc: 0.0.255.255
+      seq: 30
+      acl_name: VPN_B3
+  B1:
+    hostname: R-B1
+    router_id: 2.2.2.2
+    site_summary: 10.11.0.0
+    site_summary_wc: 0.0.255.255
+    wan_ip: 172.16.99.2
+    wan_mask: 255.255.255.0
+    wan_net: 172.16.99.0
+    wan_wc: 0.0.0.255
+    vlans:
+    - id: 10
+      name: STAFF
+      gw: 10.11.10.1
+    - id: 20
+      name: POS
+      gw: 10.11.20.1
+      acl_in: POS_IN
+    - id: 30
+      name: GUEST
+      gw: 10.11.30.1
+      acl_in: GUEST_IN
+    ipsec_peers:
+    - peer_wan_ip: 172.16.99.1
+      remote_summary: 10.10.0.0
+      remote_wc: 0.0.255.255
+      seq: 10
+      acl_name: VPN_HQ
+  B2:
+    hostname: R-B2
+    router_id: 3.3.3.3
+    site_summary: 10.12.0.0
+    site_summary_wc: 0.0.255.255
+    wan_ip: 172.16.99.3
+    wan_mask: 255.255.255.0
+    wan_net: 172.16.99.0
+    wan_wc: 0.0.0.255
+    vlans:
+    - id: 10
+      name: STAFF
+      gw: 10.12.10.1
+    - id: 20
+      name: POS
+      gw: 10.12.20.1
+      acl_in: POS_IN
+    - id: 30
+      name: GUEST
+      gw: 10.12.30.1
+      acl_in: GUEST_IN
+    ipsec_peers:
+    - peer_wan_ip: 172.16.99.1
+      remote_summary: 10.10.0.0
+      remote_wc: 0.0.255.255
+      seq: 10
+      acl_name: VPN_HQ
+  B3:
+    hostname: R-B3
+    router_id: 4.4.4.4
+    site_summary: 10.13.0.0
+    site_summary_wc: 0.0.255.255
+    wan_ip: 172.16.99.4
+    wan_mask: 255.255.255.0
+    wan_net: 172.16.99.0
+    wan_wc: 0.0.0.255
+    vlans:
+    - id: 10
+      name: STAFF
+      gw: 10.13.10.1
+    - id: 20
+      name: POS
+      gw: 10.13.20.1
+      acl_in: POS_IN
+    - id: 30
+      name: GUEST
+      gw: 10.13.30.1
+      acl_in: GUEST_IN
+    ipsec_peers:
+    - peer_wan_ip: 172.16.99.1
+      remote_summary: 10.10.0.0
+      remote_wc: 0.0.255.255
+      seq: 10
+      acl_name: VPN_HQ
